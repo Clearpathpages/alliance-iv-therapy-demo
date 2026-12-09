@@ -33,6 +33,9 @@ p{margin:0}
 :focus-visible{outline:3px solid var(--green-ink);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter)}
 section{padding-block:var(--section-top) var(--section)}
+/* A section with the same background as the one before it: no doubled space */
+section.joined{padding-top:0}
+section:has(+ section.joined),section:has(+ dialog + section.joined){padding-bottom:var(--section-top)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin-bottom:18px}
 .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
 .lead{font-size:clamp(18px,1.5vw,20px);color:var(--muted);max-width:36em}
@@ -249,7 +252,7 @@ dialog img{width:100%;max-height:76vh;object-fit:contain;background:#111}
 .jump a:hover{border-color:var(--ink)}
 
 /* Service detail blocks */
-.svc{padding-block:clamp(56px,7vw,96px);border-bottom:1px solid var(--line)}
+.svc{padding-block:clamp(36px,4.5vw,60px);border-bottom:1px solid var(--line)}
 .svc-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:start}
 .svc:nth-of-type(even) .svc-grid>figure{order:-1}
 .svc h2{font-size:clamp(32px,3.8vw,48px)}
